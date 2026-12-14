@@ -1,0 +1,365 @@
+body:has(bard-sidenav:hover) mat-tooltip-component,
+body:has(bard-sidenav:hover) .mdc-tooltip,
+body:has(side-navigation-content:hover) mat-tooltip-component,
+body:has(side-navigation-content:hover) .mdc-tooltip {
+  display: none !important;
+}
+
+.gsc-item {
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):focus-within {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover::before,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover::after,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover > :not(.gsc-edit-btn):not(.gsc-emoji),
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover > :not(.gsc-edit-btn):not(.gsc-emoji)::before,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover > :not(.gsc-edit-btn):not(.gsc-emoji)::after,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover .conversation,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover .mdc-list-item__ripple,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover .mat-mdc-button-persistent-ripple,
+.gsc-item:not(.gsc-styled):not(.selected):not([aria-current="page"]):hover .mat-mdc-focus-indicator {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.gsc-item:hover .gsc-title,
+.gsc-item:focus-within .gsc-title {
+  box-sizing: border-box !important;
+  padding-right: 10px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+.gsc-styled,
+.gsc-styled.selected,
+.gsc-styled[aria-current="page"],
+.gsc-styled[aria-selected="true"] {
+  background-color: var(--gsc-bg) !important;
+  background-image: none !important;
+  border-radius: 12px !important;
+  transition: filter 0.15s ease !important;
+}
+
+.gsc-styled.selected,
+.gsc-styled[aria-current="page"],
+.gsc-styled[aria-selected="true"],
+.selected > .gsc-styled,
+.gsc-styled:has(.selected, [aria-current="page"]) {
+  box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, 0.65) !important;
+}
+
+.gsc-styled::before,
+.gsc-styled::after,
+.gsc-styled > :not(.gsc-edit-btn):not(.gsc-emoji),
+.gsc-styled > :not(.gsc-edit-btn):not(.gsc-emoji)::before,
+.gsc-styled > :not(.gsc-edit-btn):not(.gsc-emoji)::after,
+.gsc-styled .selected,
+.gsc-styled [aria-current="page"],
+.gsc-styled .conversation,
+.gsc-styled .mdc-list-item__ripple,
+.gsc-styled .mat-mdc-button-persistent-ripple,
+.gsc-styled .mat-mdc-focus-indicator {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.gsc-styled:hover {
+  filter: brightness(1.12);
+}
+
+.gsc-emoji {
+  display: inline;
+  margin-right: 5px;
+  margin-left: 0;
+  font-size: 1em;
+  line-height: 1;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.gsc-edit-btn {
+  position: absolute;
+  left: auto;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #e3e3e3;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  box-shadow: none;
+}
+
+.gsc-edit-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+.gsc-item:hover > .gsc-edit-btn,
+.gsc-item:focus-within > .gsc-edit-btn,
+.gsc-edit-btn:hover,
+.gsc-edit-btn:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gsc-edit-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+}
+
+.gsc-popover {
+  position: fixed;
+  z-index: 2147483647;
+  width: 248px;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 14px;
+  background: #1e1f20;
+  color: #e3e3e3;
+  border: 1px solid #3c4043;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.gsc-popover * {
+  box-sizing: border-box;
+}
+
+.gsc-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.gsc-popover-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f3f4;
+  letter-spacing: 0.01em;
+}
+
+.gsc-popover-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #9aa0a6;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gsc-popover-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.gsc-section {
+  margin-bottom: 10px;
+}
+
+.gsc-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #9aa0a6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gsc-swatches {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.gsc-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.gsc-swatch:hover {
+  transform: scale(1.08);
+}
+
+.gsc-swatch.gsc-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.gsc-swatch-none {
+  background:
+    linear-gradient(135deg, transparent 44%, #f28b82 44%, #f28b82 56%, transparent 56%),
+    #2d2e30;
+  border: 1px solid #5f6368;
+}
+
+.gsc-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gsc-color-input {
+  width: 32px;
+  height: 26px;
+  padding: 1px;
+  border: 1px solid #5f6368;
+  border-radius: 6px;
+  background: #2d2e30;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gsc-alpha-range {
+  flex: 1;
+  accent-color: #8ab4f8;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.gsc-alpha-value {
+  width: 34px;
+  text-align: right;
+  font-size: 11px;
+  color: #bdc1c6;
+  flex-shrink: 0;
+}
+
+.gsc-emoji-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding-right: 2px;
+  margin-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4d51 transparent;
+}
+
+.gsc-emoji-row::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gsc-emoji-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gsc-emoji-row::-webkit-scrollbar-thumb {
+  background: #4a4d51;
+  border-radius: 999px;
+}
+
+.gsc-emoji-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #282a2c;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.gsc-emoji-btn:hover {
+  background: #35373a;
+}
+
+.gsc-emoji-btn.gsc-active {
+  border-color: #8ab4f8;
+  background: rgba(138, 180, 248, 0.18);
+}
+
+.gsc-emoji-input {
+  width: 100%;
+  height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #3c4043;
+  border-radius: 8px;
+  background: #131314;
+  color: #e3e3e3;
+  font-size: 13px;
+  outline: none;
+}
+
+.gsc-emoji-input:focus {
+  border-color: #8ab4f8;
+}
+
+.gsc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gsc-btn {
+  flex: 1;
+  height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.gsc-btn-reset {
+  background: #2d2e30;
+  color: #e3e3e3;
+  border: 1px solid #3c4043;
+}
+
+.gsc-btn-reset:hover {
+  background: #3c4043;
+}
